@@ -1,0 +1,552 @@
+/* css/style.css */
+:root {
+    --primary-custom: #5A51E6;
+    /* Deep purple-blue matching image */
+    --hover-bg: #F8F9FA;
+    --border-soft: #EAEAEA;
+    --text-dark: #1A1A1A;
+    --text-muted: #6B7280;
+    --shadow-soft: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 25px 50px -12px rgba(90, 81, 230, 0.15);
+    --border-radius-md: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-dark);
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.max-w-custom {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.fs-7 {
+    font-size: 0.75rem;
+}
+
+.hover-opacity-100 {
+    transition: opacity 0.2s;
+}
+
+.hover-opacity-100:hover {
+    opacity: 1 !important;
+}
+
+.text-primary-custom {
+    color: var(--primary-custom) !important;
+}
+
+.bg-primary-custom {
+    background-color: var(--primary-custom) !important;
+}
+
+.text-success-custom {
+    color: #10B981 !important;
+}
+
+.tracking-wide {
+    letter-spacing: 0.1em;
+}
+
+/* Nav Styles */
+.top-nav {
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+@media (min-width: 992px) {
+
+    /* Keep dropdown visible slightly after mouse leaves */
+    .dropdown .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 0;
+        transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+        transition-delay: 0.8s;
+        /* The delay before it disappears */
+        transform: translateY(10px);
+        pointer-events: none;
+        /* Prevent interacting while hidden */
+    }
+
+    /* Invisible gap filler to allow mouse to travel down safely to menu */
+    .dropdown::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 20px;
+        background: transparent;
+    }
+
+    /* When hovering on the parent list item */
+    .dropdown:hover .dropdown-menu,
+    .dropdown .dropdown-menu:hover {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+        /* Show immediately on hover */
+        transform: translateY(0);
+        pointer-events: auto;
+        /* Allow interaction */
+    }
+}
+
+.nav-link {
+    font-size: 0.95rem;
+}
+
+.nav-link.active {
+    text-shadow: 0 0 0.8px var(--text-dark); /* Bolds the text without changing its measured width */
+    opacity: 1 !important;
+}
+
+.btn-list-property {
+    border: 1px solid var(--border-soft);
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.btn-list-property:hover {
+    border-color: rgba(90, 81, 230, 0.4);
+    background-color: var(--hover-bg);
+}
+
+.btn-icon,
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    color: var(--text-dark);
+    border-color: var(--border-soft) !important;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-icon:hover,
+.user-avatar:hover {
+    background-color: var(--hover-bg) !important;
+}
+
+
+.hero-container {
+    height: clamp(340px, 50vw, 460px);
+    border-radius: 1.25rem !important;
+    margin-top: 10px;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.08);
+}
+
+.hero-video-wrapper {
+    border-radius: 1.25rem !important;
+}
+
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+    border-radius: 1.25rem !important;
+    z-index: 0;
+}
+
+/* Banner Pill inside hero */
+.bg-dark-pill {
+    background: #252422 !important;
+}
+
+.banner-pill {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s;
+}
+
+.banner-pill:hover {
+    transform: scale(1.02);
+    background: #1C1B19 !important;
+}
+
+.bolt-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+}
+
+/* Hero Typography */
+.hero-headline {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -0.02em;
+}
+
+.hero-sublead {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    letter-spacing: 0.01em;
+}
+
+/* Search Widget Styling */
+.search-widget-wrapper {
+    bottom: -50px;
+}
+
+.search-widget {
+    max-width: 900px;
+    width: 85%;
+    background: rgba(255, 255, 255, 0.7) !important;
+    /* More solid white background initially */
+    backdrop-filter: blur(8px);
+    /* Stronger glassmorphism to compensate for transparency */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Lower opacity and smaller size */
+    opacity: 0.8;
+    transform: translateY(15px) scale(0.75);
+    transform-origin: center center;
+    /* Scale from center so it scales symmetrically */
+
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.search-widget:hover,
+.search-widget:focus-within,
+.search-widget:has(input:not(:placeholder-shown)) {
+    background: rgba(255, 255, 255, 1) !important;
+    /* Full white on hover */
+    opacity: 1;
+    /* Return to original full size, pop up slightly */
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.3) !important;
+    /* Stronger shadow */
+    border: 1px solid transparent;
+}
+
+.nav-tabs {
+    border-bottom: 1px solid var(--border-soft) !important;
+}
+
+.nav-tabs .nav-link {
+    font-size: 0.95rem;
+    margin-bottom: -1px;
+    position: relative;
+    background: transparent !important;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+}
+
+/* Modern underline tab style */
+.nav-tabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    /* Only partial underline per mockup */
+    height: 3px;
+    background-color: var(--text-dark);
+    border-radius: 3px 3px 0 0;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: transparent !important;
+    opacity: 1 !important;
+}
+
+/* Inputs Structure */
+@media (min-width: 768px) {
+    .border-end-md {
+        border-right: 1px solid var(--border-soft) !important;
+    }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.placeholder-muted::placeholder {
+    color: #9CA3AF;
+    font-weight: 500;
+}
+
+input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.search-action-btn {
+    background-color: var(--primary-custom) !important;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    opacity: 0.7;
+    /* Fade initially */
+}
+
+.search-widget:hover .search-action-btn,
+.search-widget:focus-within .search-action-btn,
+.search-widget:has(input:not(:placeholder-shown)) .search-action-btn {
+    opacity: 1;
+    /* Restore opacity on widget hover */
+}
+
+.search-action-btn:hover {
+    background-color: #4B44D5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(90, 81, 230, 0.4) !important;
+}
+
+/* Destination Cards Styles (restored) */
+.destination-card {
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-soft);
+    background: white;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.destination-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-img-wrapper {
+    overflow: hidden;
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    position: relative;
+}
+
+.destination-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.destination-card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.btn-outline-primary-custom {
+    color: var(--primary-custom);
+    border: 1.5px solid var(--primary-custom);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary-custom:hover {
+    background: var(--primary-custom);
+    border-color: var(--primary-custom);
+    color: white;
+    box-shadow: 0 5px 15px -5px rgba(90, 81, 230, 0.5);
+}
+
+/* Location Section Styles */
+.location-section {
+    background-color: #cfdfff;
+    /* A very soft, elegant cool-toned gray to differentiate the section */
+}
+
+.location-divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-custom);
+    border-radius: 2px;
+}
+
+.map-wrapper {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Footer Section Styles */
+.footer-section {
+    background-color: #0F172A; /* A very deep, premium dark blue/slate color */
+}
+
+/* Newsletter Input Styling */
+.newsletter-input-group {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.newsletter-input-group:focus-within {
+    border-color: rgba(90, 81, 230, 0.5);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.newsletter-input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.hover-text-primary {
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hover-text-primary:hover {
+    color: var(--primary-custom) !important;
+    border-color: var(--primary-custom) !important;
+}
+
+/* Footer Links */
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+/* Social Icons */
+.social-icon {
+    width: 36px;
+    height: 36px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.social-icon:hover {
+    background-color: var(--primary-custom);
+    border-color: var(--primary-custom) !important;
+    transform: translateY(-3px);
+}
+
+/* Form check adjustments for dark theme */
+.form-check-input:checked {
+    background-color: var(--primary-custom);
+    border-color: var(--primary-custom);
+}
+
+/* Pure CSS Keyframe Animations */
+.fade-up {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0); /* translateZ forces hardware acceleration */
+    animation: fadeUpAnim 0.8s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px) translateZ(0); /* translateZ forces hardware acceleration */
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform, opacity; /* Hinting browser that it will animate */
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0) translateZ(0); /* translateZ forces hardware acceleration */
+}
+
+.transition-delay-1 {
+    animation-delay: 0.1s;
+}
+
+.transition-delay-2 {
+    animation-delay: 0.2s;
+}
+
+.transition-delay-3 {
+    animation-delay: 0.3s;
+}
+
+.transition-delay-4 {
+    animation-delay: 0.4s;
+}
+
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.2s;
+}
+
+.delay-3 {
+    transition-delay: 0.3s;
+}
+
+.delay-4 {
+    transition-delay: 0.4s;
+}
+
+@keyframes fadeUpAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* In case of disabled JS or before load */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Responsive adjustments for parallel sizing */
+@media (max-width: 768px) {
+    .search-widget-wrapper {
+        bottom: -75px;
+    }
+
+    .search-widget {
+        width: 92%;
+    }
+
+    .hero-container {
+        margin-bottom: 45px;
+    }
+
+    .search-action-btn {
+        width: 100%;
+        height: 44px;
+        border-radius: 0.5rem !important;
+    }
+
+    .search-widget .input-strip .location-input {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+        padding-left: 0.25rem !important;
+        padding-right: 0.25rem !important;
+    }
+
+    .search-widget .nav-tabs {
+        gap: 1rem !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        justify-content: space-around;
+    }
+
+    .search-widget .nav-tabs .nav-link {
+        font-size: 0.85rem;
+        padding-bottom: 0.5rem !important;
+    }
+
+    .city-input {
+        width: 100% !important;
+    }
+
+    .search-btn-wrapper {
+        width: 100% !important;
+    }
+}html { overflow-y: scroll; }

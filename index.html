@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SorsoGo - Discover Sorsogon</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-white">
+
+    <!-- Top Navigation -->
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg py-3 px-4 navbar-light top-nav bg-white fixed-top shadow-sm"
+        style="transition: all 0.3s ease;">
+        <div class="container-fluid max-w-custom">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/image/sorsogo_logo.png" alt="SorsoGo Logo"
+                    style="height: 45px; width: auto; object-fit: contain;">
+            </a>
+
+            <!-- Toggle btn -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links -->
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <ul class="navbar-nav gap-2 gap-lg-4 fw-medium text-dark-custom">
+                    <li class="nav-item">
+                        <a class="nav-link active text-dark opacity-75 hover-opacity-100" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link  dropdown-toggle text-dark opacity-75 hover-opacity-100"
+                            href="destinations.html" id="destinationsDropdown" role="button" aria-expanded="false">
+                            Destinations <i class="bi bi-chevron-down small ms-1 fs-7 opacity-75 d-none"></i>
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow-sm mt-2 rounded-3"
+                            aria-labelledby="destinationsDropdown">
+                            <li><a class="dropdown-item py-2" href="destinations.html#beach">Beach</a></li>
+                            <li><a class="dropdown-item py-2" href="destinations.html#spring">Spring</a></li>
+                            <li><a class="dropdown-item py-2" href="destinations.html#others">Others</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-dark opacity-75 hover-opacity-100"
+                            href="index.html#destinations">Popular</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark opacity-75 hover-opacity-100" href="#">Booked
+                            Trips</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-dark opacity-75 hover-opacity-100 dropdown-toggle" href="#"
+                            id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Profile <i class="bi bi-chevron-down small ms-1 fs-7 opacity-75 d-none"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2 rounded-3"
+                            aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-person me-2"></i>User
+                                    Information</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-telephone me-2"></i>Contact
+                                    Information</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="d-none d-lg-flex align-items-center gap-3 ms-auto">
+                <a href="#"
+                    class="btn btn-list-property d-flex align-items-center gap-2 px-3 py-2 fw-semibold rounded-3 text-decoration-none">
+                    <span class="text-primary-custom" style="font-size: 0.9rem;">Random Destination</span>
+                </a>
+                <div
+                    class="user-avatar border rounded-3 d-flex justify-content-center align-items-center bg-white p-2 fw-semibold">
+                    =
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero Wrapper -->
+    <main class="container-fluid pt-5 mt-5 px-3 px-md-4">
+        <div
+            class="hero-container max-w-custom mx-auto position-relative d-flex flex-column align-items-center justify-content-center text-center text-white">
+            <!-- Video Background -->
+            <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden hero-video-wrapper">
+                <video autoplay muted loop playsinline
+                    class="position-absolute top-50 start-50 translate-middle w-100 h-100 object-fit-cover">
+                    <source src="assets/vid/SorTourismVid.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <!-- Dark Overlay for better text readability -->
+            <div class=" hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+            <div class="position-relative z-1 mb-5 pb-4 mt-n4">
+                <!-- Pill banner -->
+                <div
+                    class="d-inline-flex align-items-center rounded-pill bg-dark-pill py-2 px-3 mb-4 shadow banner-pill fade-up transition-delay-1">
+                    <div
+                        class="bolt-icon d-flex align-items-center justify-content-center bg-white rounded-circle me-3 shadow-sm">
+                        <span class="text-primary-custom">✈️</span>
+                    </div>
+                    <span class="text-white fw-medium me-3 small opacity-90">Ready for your next adventure?</span>
+                    <i class="bi bi-arrow-right text-white pe-1"></i>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="hero-headline fw-bold mb-3 fade-up transition-delay-2 lh-sm">
+                    End-to-End Premium<br>Travel Booking Platform
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="hero-sublead fw-medium opacity-75 mb-0 fade-up transition-delay-3 px-3 mx-auto"
+                    style="max-width: 600px;">
+                    Plan, book, and experience the world's most breathtaking places with 100% transparency.
+                </p>
+            </div>
+
+            <!-- Search Widget overlapping bottom -->
+            <div class="search-widget-wrapper position-absolute start-50 translate-middle-x w-100 z-3 fade-up transition-delay-4 d-flex justify-content-center"
+                style="pointer-events: none;">
+                <div class="search-widget rounded-4 shadow-lg p-2 p-md-3 text-start mx-auto"
+                    style="pointer-events: auto; position: relative;">
+
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs border-0 pb-1 border-bottom px-3 gap-4" id="searchTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-medium text-muted border-0 pb-3 ps-0 pe-0"
+                                id="flights-tab" data-bs-toggle="tab" data-bs-target="#flights" type="button"
+                                role="tab">Beach</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-medium text-muted border-0 pb-3 px-0 opacity-75" id="stays-tab"
+                                data-bs-toggle="tab" data-bs-target="#stays" type="button" role="tab">Spring</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-medium text-muted border-0 pb-3 px-0 opacity-75"
+                                id="experiences-tab" data-bs-toggle="tab" data-bs-target="#experiences" type="button"
+                                role="tab">Others</button>
+                        </li>
+                    </ul>
+
+                    <!-- Inputs Area -->
+                    <div class="tab-content pt-3 px-3 pb-1" id="searchTabContent">
+                        <div class="tab-pane fade show active" id="flights" role="tabpanel">
+                            <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                                <!-- Destination Input -->
+                                <div class="city-input pe-md-4 py-1 border-end-md position-relative"
+                                    style="width: 220px;">
+                                    <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                        <span class="fw-semibold text-dark fs-6" id="origin-placeholder">Select
+                                            Municipality</span>
+                                        <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Municipality 1</a></li>
+                                            <li><a class="dropdown-item" href="#">Municipality 2</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Search Input -->
+                                <div
+                                    class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                    <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                    <input type="text"
+                                        class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                        placeholder="Where are you going?">
+                                </div>
+
+                                <!-- Search Button -->
+                                <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                    style="width: auto;">
+                                    <button
+                                        class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                        <i class="bi bi-search text-white fs-5"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="stays" role="tabpanel">
+                            <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                                <!-- Destination Input -->
+                                <div class="city-input pe-md-4 py-1 border-end-md position-relative"
+                                    style="width: 220px;">
+                                    <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                        <span class="fw-semibold text-dark fs-6" id="origin-placeholder-stays">Select
+                                            Municipality</span>
+                                        <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Search Input -->
+                                <div
+                                    class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                    <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                    <input type="text"
+                                        class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                        placeholder="Where are you going?">
+                                </div>
+
+                                <!-- Search Button -->
+                                <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                    style="width: auto;">
+                                    <button
+                                        class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                        <i class="bi bi-search text-white fs-5"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="experiences" role="tabpanel">
+                            <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                                <!-- Destination Input -->
+                                <div class="city-input pe-md-4 py-1 border-end-md position-relative"
+                                    style="width: 220px;">
+                                    <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                        <span class="fw-semibold text-dark fs-6" id="origin-placeholder-exp">Select
+                                            Municipality</span>
+                                        <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Search Input -->
+                                <div
+                                    class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                    <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                    <input type="text"
+                                        class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                        placeholder="Where are you going?">
+                                </div>
+
+                                <!-- Search Button -->
+                                <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                    style="width: auto;">
+                                    <button
+                                        class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                        <i class="bi bi-search text-white fs-5"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Cards Section -->
+    <section id="destinations" class="destinations-section pb-5" style="padding-top: 65px;">
+        <div class="container py-5 max-w-custom">
+            <div class="text-center mb-5 reveal-up">
+                <span class="text-primary-custom fw-semibold tracking-wide text-uppercase mb-2 d-block">Top Picks</span>
+                <h2 class="fw-bold display-5 mb-3 text-dark">Popular Destinations</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Explore our highly curated list of beautiful
+                    destinations. Perfect for your next adventure away from home.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-up delay-1">
+                    <div class="card destination-card h-100 border-0">
+                        <div class="card-img-wrapper">
+                            <img src="assets/image/Subic.jpg" class="card-img-top" alt="Destination One">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-2">Subic Beach</h5>
+                            <p class="card-text text-muted small mb-4 flex-grow-1">A beautiful city full of vibrant
+                                culture, amazing food, and breathtaking sights.</p>
+                            <a href="#" class="btn btn-outline-primary-custom w-100 rounded-pill py-2 fw-medium">View
+                                Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-up delay-2">
+                    <div class="card destination-card h-100 border-0">
+                        <div class="card-img-wrapper">
+                            <img src="assets/image/LolaSayong.png" class="card-img-top" alt="Destination Two">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-2">Lola Sayong Eco Surf Camp</h5>
+                            <p class="card-text text-muted small mb-4 flex-grow-1">Relax on pristine beaches and enjoy
+                                world-class hospitality in a tropical paradise.</p>
+                            <a href="#" class="btn btn-outline-primary-custom w-100 rounded-pill py-2 fw-medium">View
+                                Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-up delay-3">
+                    <div class="card destination-card h-100 border-0">
+                        <div class="card-img-wrapper">
+                            <img src="assets/image/BulusanLake.jpeg" class="card-img-top" alt="Destination Three">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-2">Bulusan Lake</h5>
+                            <p class="card-text text-muted small mb-4 flex-grow-1">Discover historic landmarks and
+                                immerse yourself in centuries of incredible history.</p>
+                            <a href="#" class="btn btn-outline-primary-custom w-100 rounded-pill py-2 fw-medium">View
+                                Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-up delay-4">
+                    <div class="card destination-card h-100 border-0">
+                        <div class="card-img-wrapper">
+                            <img src="assets/image/Tangke Natural Spring.jpg" class="card-img-top"
+                                alt="Destination Four">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold mb-2">Tangke Natural Spring</h5>
+                            <p class="card-text text-muted small mb-4 flex-grow-1">Experience the romantic waterways and
+                                architecture of this floating marvel.</p>
+                            <a href="#" class="btn btn-outline-primary-custom w-100 rounded-pill py-2 fw-medium">View
+                                Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location-section py-5">
+        <div class="container py-5 max-w-custom">
+            <div class="row align-items-center g-5">
+                <!-- Text Content (Left Side) -->
+                <div class="col-12 col-lg-5 reveal-up">
+                    <div class="pe-lg-4">
+                        <span
+                            class="text-primary-custom fw-semibold tracking-wide text-uppercase mb-2 d-block">Location</span>
+                        <h2 class="fw-bold display-5 mb-4 text-dark">Where to find<br>Sorsogon?</h2>
+                        <div class="location-divider mb-4"></div>
+                        <p class="text-muted fs-5 lh-base mb-4">
+                            Sorsogon is the southernmost province on the island of Luzon in the Philippines. Known as
+                            the "Gateway to Southern Philippines," it boasts pristine beaches, majestic volcanoes, and
+                            rich marine life.
+                        </p>
+                        <p class="text-muted mb-0 opacity-75">
+                            <i class="bi bi-info-circle me-2"></i> Interact with the map to explore the province's
+                            breathtaking municipalities and natural wonders.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Embedded Map (Right Side) -->
+                <div class="col-12 col-lg-7 reveal-up delay-2">
+                    <div class="map-wrapper rounded-4 shadow-sm overflow-hidden border">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387735.008225538!2d123.51060085885932!3d12.822728340251354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a0dedabf69b3eb%3A0x28d9fbb76a897db1!2sSorsogon!5e1!3m2!1sen!2sph!4v1773165668471!5m2!1sen!2sph"
+                            width="100%" height="450" style="border:0; display: block;" allowfullscreen=""
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section text-white pt-5 pb-4">
+        <div class="container py-4 max-w-custom">
+            <div class="row gy-5">
+                <!-- Left Column: Newsletter & Brand -->
+                <div class="col-12 col-lg-5 pe-lg-5 reveal-up">
+                    <a class="navbar-brand d-inline-block mb-4" href="#">
+                        <img src="assets/image/sorsogo_logo.png" alt="SorsoGo Logo"
+                            style="height: 45px; width: auto; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="text-white-50 mb-4 lh-lg pe-md-4">
+                        Discover the breathtaking beauty of Sorsogon. Plan, book, and experience adventures with 100%
+                        transparency.
+                    </p>
+
+                    <!-- Newsletter Form -->
+                    <div class="newsletter-wrapper mt-4">
+                        <h6 class="text-uppercase tracking-wide fw-bold mb-3 fs-7 opacity-75">Subscribe for Updates</h6>
+                        <form class="d-flex flex-column gap-3">
+                            <div class="input-group newsletter-input-group p-1 rounded-3">
+                                <input type="email"
+                                    class="form-control border-0 bg-transparent text-white shadow-none ps-3"
+                                    placeholder="Enter your email address" required>
+                                <button class="btn btn-primary-custom rounded-2 px-4 fw-medium"
+                                    type="submit">Subscribe</button>
+                            </div>
+                            <div class="form-check mt-1">
+                                <input class="form-check-input bg-transparent border-secondary" type="checkbox" value=""
+                                    id="newsletterTerms" required>
+                                <label class="form-check-label text-white-50 small" for="newsletterTerms">
+                                    I agree to receive news and updates, and accept the <a href="#"
+                                        class="text-white text-decoration-none border-bottom border-secondary pb-1 hover-text-primary">Privacy
+                                        Policy</a>
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Columns: Links -->
+                <div class="col-12 col-lg-7">
+                    <div class="row g-4">
+                        <!-- Navigation Links -->
+                        <div class="col-6 col-md-4 reveal-up delay-1">
+                            <h6 class="text-white fw-bold mb-4">Quick Links</h6>
+                            <ul class="list-unstyled footer-links d-flex flex-column gap-3 p-0 m-0">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="destinations.html">Destinations</a></li>
+                                <li><a href="index.html#destinations">Popular</a></li>
+                                <li><a href="#">Booked Trips</a></li>
+                                <li><a href="#">User Profile</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Legal & Policies -->
+                        <div class="col-6 col-md-4 reveal-up delay-2">
+                            <h6 class="text-white fw-bold mb-4">Legal</h6>
+                            <ul class="list-unstyled footer-links d-flex flex-column gap-3 p-0 m-0">
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Cookie Policy</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                                <li><a href="#">Accessibility</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="col-12 col-md-4 reveal-up delay-3">
+                            <h6 class="text-white fw-bold mb-4">Contact</h6>
+                            <ul class="list-unstyled footer-links text-white-50 d-flex flex-column gap-3 p-0 m-0">
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-geo-alt text-primary-custom"></i> Sorsogon City, PH</li>
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-envelope text-primary-custom"></i> info@sorsogo.com</li>
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-telephone text-primary-custom"></i> +63 912 345 6789</li>
+                            </ul>
+
+                            <!-- Social Icons -->
+                            <div class="d-flex gap-3 mt-4 pt-2">
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-twitter-x"></i>
+                                </a>
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Divider -->
+            <div class="border-top border-secondary mt-5 pt-4 text-center text-md-start reveal-up delay-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <p class="text-white-50 small mb-0">&copy; 2026 SorsoGo Booking Platform. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

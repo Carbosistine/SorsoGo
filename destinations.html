@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SorsoGo - Discover Sorsogon</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .destination-hero {
+            background-color: #f8f9fa;
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .destination-tabs .nav-link {
+            color: #6c757d;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            padding: 10px 20px;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .destination-tabs .nav-link:hover {
+            color: #0d6efd;
+        }
+
+        .destination-tabs .nav-link.active {
+            color: #0d6efd;
+            background: transparent;
+            border-bottom: 2px solid #0d6efd;
+        }
+
+        .search-widget-static {
+            background: #ffffff !important;
+            opacity: 1 !important;
+            transform: none !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08) !important;
+            border: 1px solid #eaeaea !important;
+        }
+
+        .search-widget-static .search-action-btn {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg py-3 px-4 navbar-light top-nav bg-white fixed-top shadow-sm"
+        style="transition: all 0.3s ease;">
+        <div class="container-fluid max-w-custom">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/image/sorsogo_logo.png" alt="SorsoGo Logo"
+                    style="height: 45px; width: auto; object-fit: contain;">
+            </a>
+
+            <!-- Toggle btn -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links -->
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <ul class="navbar-nav gap-2 gap-lg-4 fw-medium text-dark-custom">
+                    <li class="nav-item">
+                        <a class="nav-link  text-dark opacity-75 hover-opacity-100" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link active dropdown-toggle text-dark opacity-75 hover-opacity-100"
+                            href="destinations.html" id="destinationsDropdown" role="button" aria-expanded="false">
+                            Destinations <i class="bi bi-chevron-down small ms-1 fs-7 opacity-75 d-none"></i>
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow-sm mt-2 rounded-3"
+                            aria-labelledby="destinationsDropdown">
+                            <li><a class="dropdown-item py-2" href="destinations.html#beach">Beach</a></li>
+                            <li><a class="dropdown-item py-2" href="destinations.html#spring">Spring</a></li>
+                            <li><a class="dropdown-item py-2" href="destinations.html#others">Others</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-dark opacity-75 hover-opacity-100"
+                            href="index.html#destinations">Popular</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark opacity-75 hover-opacity-100" href="#">Booked
+                            Trips</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-dark opacity-75 hover-opacity-100 dropdown-toggle" href="#"
+                            id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Profile <i class="bi bi-chevron-down small ms-1 fs-7 opacity-75 d-none"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2 rounded-3"
+                            aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-person me-2"></i>User
+                                    Information</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-telephone me-2"></i>Contact
+                                    Information</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="d-none d-lg-flex align-items-center gap-3 ms-auto">
+                <a href="#"
+                    class="btn btn-list-property d-flex align-items-center gap-2 px-3 py-2 fw-semibold rounded-3 text-decoration-none">
+                    <span class="text-primary-custom" style="font-size: 0.9rem;">Random Destination</span>
+                </a>
+                <div
+                    class="user-avatar border rounded-3 d-flex justify-content-center align-items-center bg-white p-2 fw-semibold">
+                    =
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero Wrapper -->
+    <main class="container-fluid pt-5 mt-5 px-3 px-md-4">
+        <section class="destination-hero w-100">
+            <div class="container max-w-custom">
+                <h1 class="fw-bold display-5 mb-3 text-dark">Explore Destinations</h1>
+                <p class="text-muted mx-auto fs-5" style="max-width: 600px;">
+                    Find your perfect getaway in Sorsogon. Browse through our curated list of beautiful beaches,
+                    relaxing
+                    springs, and other breathtaking locations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Search Widget -->
+        <div class="container max-w-custom my-4 d-flex justify-content-center">
+            <div class="search-widget search-widget-static rounded-4 p-2 p-md-3 text-start w-100"
+                style="position: relative;">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs border-0 pb-1 border-bottom px-3 gap-4" id="searchTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-medium text-muted border-0 pb-3 ps-0 pe-0" id="flights-tab"
+                            data-bs-toggle="tab" data-bs-target="#flights" type="button" role="tab">Beach</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-medium text-muted border-0 pb-3 px-0 opacity-75" id="stays-tab"
+                            data-bs-toggle="tab" data-bs-target="#stays" type="button" role="tab">Spring</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-medium text-muted border-0 pb-3 px-0 opacity-75" id="experiences-tab"
+                            data-bs-toggle="tab" data-bs-target="#experiences" type="button" role="tab">Others</button>
+                    </li>
+                </ul>
+
+                <!-- Inputs Area -->
+                <div class="tab-content pt-3 px-3 pb-1" id="searchTabContent">
+                    <div class="tab-pane fade show active" id="flights" role="tabpanel">
+                        <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                            <!-- Destination Input -->
+                            <div class="city-input pe-md-4 py-1 border-end-md position-relative" style="width: 220px;">
+                                <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                    <span class="fw-semibold text-dark fs-6" id="origin-placeholder">Select
+                                        Municipality</span>
+                                    <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Municipality 1</a></li>
+                                        <li><a class="dropdown-item" href="#">Municipality 2</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div
+                                class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                <input type="text"
+                                    class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                    placeholder="Where are you going?">
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                style="width: auto;">
+                                <button
+                                    class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                    <i class="bi bi-search text-white fs-5"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="stays" role="tabpanel">
+                        <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                            <!-- Destination Input -->
+                            <div class="city-input pe-md-4 py-1 border-end-md position-relative" style="width: 220px;">
+                                <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                    <span class="fw-semibold text-dark fs-6" id="origin-placeholder-stays">Select
+                                        Municipality</span>
+                                    <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                </div>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div
+                                class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                <input type="text"
+                                    class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                    placeholder="Where are you going?">
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                style="width: auto;">
+                                <button
+                                    class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                    <i class="bi bi-search text-white fs-5"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="experiences" role="tabpanel">
+                        <div class="d-flex flex-column flex-md-row align-items-center input-strip">
+
+                            <!-- Destination Input -->
+                            <div class="city-input pe-md-4 py-1 border-end-md position-relative" style="width: 220px;">
+                                <div class="d-flex align-items-center justify-content-between cursor-pointer">
+                                    <span class="fw-semibold text-dark fs-6" id="origin-placeholder-exp">Select
+                                        Municipality</span>
+                                    <i class="bi bi-chevron-down text-muted small ms-2 opacity-50"></i>
+                                </div>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div
+                                class="location-input px-md-4 py-1 flex-grow-1 border-end-transparent d-flex align-items-center w-100 my-3 my-md-0">
+                                <i class="bi bi-search text-primary-custom fs-5 me-3 opacity-75"></i>
+                                <input type="text"
+                                    class="form-control fs-6 border-0 shadow-none bg-transparent p-0 placeholder-muted fw-medium text-dark"
+                                    placeholder="Where are you going?">
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="search-btn-wrapper ms-auto w-100 text-end d-flex justify-content-end"
+                                style="width: auto;">
+                                <button
+                                    class="btn btn-primary-custom btn-lg search-action-btn rounded-3 shadow-sm border-0 px-3 py-2">
+                                    <i class="bi bi-search text-white fs-5"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Destinations Section -->
+    <section class="py-5 bg-white">
+        <div class="container max-w-custom">
+
+            <!-- Category Tabs -->
+            <ul class="nav nav-pills destination-tabs justify-content-center mb-5" id="destinationTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="beach-tab" data-bs-toggle="pill" data-bs-target="#beach"
+                        type="button" role="tab" aria-controls="beach" aria-selected="true">
+                        <i class="bi bi-water me-2"></i>Beach
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="spring-tab" data-bs-toggle="pill" data-bs-target="#spring"
+                        type="button" role="tab" aria-controls="spring" aria-selected="false">
+                        <i class="bi bi-droplet me-2"></i>Spring
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="others-tab" data-bs-toggle="pill" data-bs-target="#others"
+                        type="button" role="tab" aria-controls="others" aria-selected="false">
+                        <i class="bi bi-tree me-2"></i>Others
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="destinationTabsContent">
+
+                <!-- Beach Tab -->
+                <div class="tab-pane fade show active" id="beach" role="tabpanel" aria-labelledby="beach-tab">
+                    <div class="row g-4">
+                        <!-- Beach Destination 1 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Beach+Resort+1"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Beach Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Beautiful Beach 1</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Experience the white
+                                                sand and crystal clear waters of this amazing beach destination. Perfect
+                                                for snorkeling, sunbathing, and watching the incredible sunset over the
+                                                horizon.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Beach Destination 2 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Beach+Resort+2"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Beach Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Tropical Paradise</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Relax under the palm
+                                                trees and enjoy the beautiful sunset at this pristine location. Offers
+                                                world-class amenities and unforgettable relaxing experiences.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Beach Destination 3 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Beach+Resort+3"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Beach Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Hidden Cove</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">A secluded beach
+                                                perfect for those looking for peace and quiet away from the crowds.
+                                                Surrounded by natural rock formations and lush vegetation.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End Beach Tab -->
+
+                <!-- Spring Tab -->
+                <div class="tab-pane fade" id="spring" role="tabpanel" aria-labelledby="spring-tab">
+                    <div class="row g-4">
+                        <!-- Spring Destination 1 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Hot+Spring+1"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Spring Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Natural Hot Spring</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Unwind in the
+                                                naturally heated, mineral-rich waters surrounded by lush forest. A
+                                                perfect spot for relaxation and therapeutic experiences.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Spring Destination 2 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Cold+Spring+2"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Spring Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Refreshing Cold Spring</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Beat the heat in the
+                                                ice-cold, refreshing waters flowing directly from the mountains. Ideal
+                                                for a revitalizing dip on a hot summer day.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End Spring Tab -->
+
+                <!-- Others Tab -->
+                <div class="tab-pane fade" id="others" role="tabpanel" aria-labelledby="others-tab">
+                    <div class="row g-4">
+                        <!-- Other Destination 1 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Mountain+View"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Other Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Mountain Peak</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Hike to the top for a
+                                                breathtaking panoramic view of the entire province. Enjoy the crisp
+                                                mountain air and challenge yourself on scenic trails.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Other Destination 2 -->
+                        <div class="col-12">
+                            <div class="card destination-card border-0 shadow-sm overflow-hidden">
+                                <div class="row g-0">
+                                    <div class="col-md-5 col-lg-4">
+                                        <div class="card-img-wrapper h-100" style="min-height: 250px;">
+                                            <img src="https://placehold.co/600x400/e9ecef/495057?text=Historic+Site"
+                                                class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                alt="Other Destination">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 col-lg-8">
+                                        <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                                            <h4 class="card-title fw-bold mb-3">Old Church Ruins</h4>
+                                            <p class="card-text text-muted fs-6 mb-4 flex-grow-1">Step back in time and
+                                                explore the historical architecture preserved from centuries ago. A
+                                                magnificent look into the rich cultural heritage and history.</p>
+                                            <div>
+                                                <button type="button"
+                                                    class="btn btn-outline-primary-custom rounded-pill py-2 px-4 fw-medium btn-book-toggle">
+                                                    Book Reservation
+                                                </button>
+                                            </div>
+                                            <div class="booking-form-container collapse mt-4">
+                                                <div class="card card-body bg-light border-0 p-4 rounded-4">
+                                                    <h5 class="fw-bold mb-3 text-dark">Booking Information</h5>
+                                                    <form
+                                                        class="booking-form border-top pt-3 border-secondary border-opacity-10">
+                                                        <div class="row g-3">
+                                                            <div class="col-12">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Full
+                                                                    Name</label>
+                                                                <input type="text"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    placeholder="Ex. Juan De La Cruz" required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Date
+                                                                    of Travel</label>
+                                                                <input type="date"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    required>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label
+                                                                    class="form-label small fw-medium text-muted mb-1">Number
+                                                                    of Guests</label>
+                                                                <input type="number"
+                                                                    class="form-control bg-white shadow-none border px-3 py-2"
+                                                                    min="1" value="1" required>
+                                                            </div>
+                                                            <div class="col-12 mt-4">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary-custom w-100 rounded-pill py-2 fw-medium shadow-sm">Book
+                                                                    Now</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End Others Tab -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section text-white pt-5 pb-4 bg-dark">
+        <div class="container py-4 max-w-custom">
+            <div class="row gy-5">
+                <!-- Left Column: Newsletter & Brand -->
+                <div class="col-12 col-lg-5 pe-lg-5">
+                    <a class="navbar-brand d-inline-block mb-4" href="#">
+                        <img src="assets/image/sorsogo_logo.png" alt="SorsoGo Logo"
+                            style="height: 45px; width: auto; filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="text-white-50 mb-4 lh-lg pe-md-4">
+                        Discover the breathtaking beauty of Sorsogon. Plan, book, and experience adventures with 100%
+                        transparency.
+                    </p>
+
+                    <!-- Newsletter Form -->
+                    <div class="newsletter-wrapper mt-4">
+                        <h6 class="text-uppercase tracking-wide fw-bold mb-3 fs-7 opacity-75">Subscribe for Updates</h6>
+                        <form class="d-flex flex-column gap-3">
+                            <div class="input-group newsletter-input-group p-1 rounded-3">
+                                <input type="email"
+                                    class="form-control border-0 bg-transparent text-white shadow-none ps-3"
+                                    placeholder="Enter your email address" required>
+                                <button class="btn btn-primary-custom rounded-2 px-4 fw-medium"
+                                    type="submit">Subscribe</button>
+                            </div>
+                            <div class="form-check mt-1">
+                                <input class="form-check-input bg-transparent border-secondary" type="checkbox" value=""
+                                    id="newsletterTerms" required>
+                                <label class="form-check-label text-white-50 small" for="newsletterTerms">
+                                    I agree to receive news and updates, and accept the <a href="#"
+                                        class="text-white text-decoration-none border-bottom border-secondary pb-1 hover-text-primary">Privacy
+                                        Policy</a>
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Columns: Links -->
+                <div class="col-12 col-lg-7">
+                    <div class="row g-4">
+                        <!-- Navigation Links -->
+                        <div class="col-6 col-md-4">
+                            <h6 class="text-white fw-bold mb-4">Quick Links</h6>
+                            <ul class="list-unstyled footer-links d-flex flex-column gap-3 p-0 m-0">
+                                <li><a href="#">Destinations</a></li>
+                                <li><a href="#destinations">Popular</a></li>
+                                <li><a href="#">Booked Trips</a></li>
+                                <li><a href="#">User Profile</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Legal & Policies -->
+                        <div class="col-6 col-md-4">
+                            <h6 class="text-white fw-bold mb-4">Legal</h6>
+                            <ul class="list-unstyled footer-links d-flex flex-column gap-3 p-0 m-0">
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Cookie Policy</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                                <li><a href="#">Accessibility</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="col-12 col-md-4">
+                            <h6 class="text-white fw-bold mb-4">Contact</h6>
+                            <ul class="list-unstyled footer-links text-white-50 d-flex flex-column gap-3 p-0 m-0">
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-geo-alt text-primary-custom"></i> Sorsogon City, PH</li>
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-envelope text-primary-custom"></i> info@sorsogo.com</li>
+                                <li class="d-flex align-items-center gap-2"><i
+                                        class="bi bi-telephone text-primary-custom"></i> +63 912 345 6789</li>
+                            </ul>
+
+                            <!-- Social Icons -->
+                            <div class="d-flex gap-3 mt-4 pt-2">
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-twitter-x"></i>
+                                </a>
+                                <a href="#"
+                                    class="social-icon rounded-circle d-flex align-items-center justify-content-center border border-secondary text-white text-decoration-none">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Divider -->
+            <div class="border-top border-secondary mt-5 pt-4 text-center text-md-start">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <p class="text-white-50 small mb-0">&copy; 2026 SorsoGo Booking Platform. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Setup dynamic collapse for booking forms
+            const bookButtons = document.querySelectorAll('.btn-book-toggle');
+            bookButtons.forEach((btn, index) => {
+                const formContainer = btn.parentElement.nextElementSibling;
+                const collapseId = 'bookingCollapse' + index;
+                formContainer.id = collapseId;
+
+                btn.setAttribute('data-bs-toggle', 'collapse');
+                btn.setAttribute('data-bs-target', '#' + collapseId);
+                btn.setAttribute('aria-expanded', 'false');
+                btn.setAttribute('aria-controls', collapseId);
+            });
+
+            // Prevent form default submisson to show a demo alert
+            const bookingForms = document.querySelectorAll('.booking-form');
+            bookingForms.forEach(form => {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Alert the user that the form was submitted successfully
+                    alert('Booking request received successfully! Thank you for choosing SorsoGo.');
+
+                    // Collapse the form again
+                    const collapseEl = this.closest('.collapse');
+                    if (collapseEl) {
+                        try {
+                            const bsCollapse = bootstrap.Collapse.getInstance(collapseEl) || new bootstrap.Collapse(collapseEl);
+                            bsCollapse.hide();
+                        } catch (e) { }
+                    }
+
+                    // Reset fields
+                    this.reset();
+                });
+            });
+
+            // Handle tab switching based on URL hash
+            function activateTabFromHash() {
+                if (window.location.hash) {
+                    const hash = window.location.hash;
+                    // Check if it's one of our destination tabs
+                    if (['#beach', '#spring', '#others'].includes(hash)) {
+                        // Find the button that controls this tab
+                        const tabBtn = document.querySelector(`button[data-bs-target="${hash}"]`);
+                        if (tabBtn) {
+                            // Use Bootstrap's Tab API to show the tab
+                            const tab = new bootstrap.Tab(tabBtn);
+                            tab.show();
+
+                            // Scroll to the tabs section smoothly
+                            document.getElementById('destinationTabs').scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                }
+            }
+
+            // Run on load
+            activateTabFromHash();
+
+            // Run when hash changes (e.g., clicking navbar link while already on destinations.html)
+            window.addEventListener('hashchange', activateTabFromHash);
+        });
+    </script>
+</body>
+
+</html>
